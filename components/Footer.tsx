@@ -21,7 +21,7 @@ export default function Footer() {
           <Link href="/home">Beranda</Link>
           <Link href="/about">Profile Perusahaan</Link>
           <Link href="/vision">Visi, Misi, & Nilai-nilai</Link>
-          <Link href="/products">Produk & Jasa</Link>
+          <Link href="/services">Produk & Jasa</Link>
           <Link href="/contact">Kontak</Link>
         </div>
 
