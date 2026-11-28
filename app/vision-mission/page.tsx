@@ -1,5 +1,5 @@
 
-export default function VisiMisi() {
+export default function VisionMission() {
   return (
     <section className="bg-white py-12">
 

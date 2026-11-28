@@ -1,5 +1,5 @@
 
-export default function profil() {
+export default function profile() {
   return (
     <section className="bg-white py-12">
 

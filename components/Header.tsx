@@ -22,7 +22,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Class untuk menu aktif dan tidak aktif
   const getLinkClass = (path: string) => {
     return pathname === path
       ? "text-[#C49A42] font-semibold transition"
@@ -50,18 +49,18 @@ export default function Header() {
           <Link href="/" className={getLinkClass("/")} > Beranda
           </Link>
 
-          <Link href="/profil" className={getLinkClass("/profil")} > Profil Perusahaan
+          <Link href="/profile" className={getLinkClass("/profil")} > Profil Perusahaan
           </Link>
 
-          <Link href="/visi-misi" className={getLinkClass("/visi-misi")} > Visi Misi & Nilai-nilai
+          <Link href="/vision-mission" className={getLinkClass("/visi-misi")} > Visi Misi & Nilai-nilai
           </Link>
 
-          <Link href="/produk" className={getLinkClass("/produk")} > Produk & Jasa
+          <Link href="/services" className={getLinkClass("/produk")} > Produk & Jasa
           </Link>
         </nav>
 
         <Link
-          href="/kontak"
+          href="/contact"
           className={`flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition ${
             pathname === "/kontak"
               ? "bg-[#B88F3C] text-white"
@@ -72,7 +71,6 @@ export default function Header() {
         </Link>
       </div>
 
-      {/* Navigasi Mobile */}
       <div className="flex lg:hidden">
 
         <Drawer
@@ -136,26 +134,26 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  href="/profil"
+                  href="/profile"
                   onClick={() => setOpen(false)}
                   className={getLinkClass("/profil")} > Profil Perusahaan
                 </Link>
 
                 <Link
-                  href="/visi-misi"
+                  href="/vision-mission"
                   onClick={() => setOpen(false)}
                   className={getLinkClass("/visi-misi")} > Visi Misi & Nilai-nilai
                 </Link>
 
                 <Link
-                  href="/produk"
+                  href="/services"
                   onClick={() => setOpen(false)}
                   className={getLinkClass("/produk")} > Produk & Jasa
                 </Link>
               </nav>
 
               <Link
-                href="/kontak"
+                href="/contact"
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-full bg-[#D2AA55] px-6 py-3 text-sm font-medium text-white hover:bg-[#B88F3C] transition"
               >
