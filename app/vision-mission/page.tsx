@@ -1,9 +1,13 @@
+import PageHeader from "@/components/PageHeader";
 
 export default function VisionMission() {
   return (
-    <section className="bg-white py-12">
+    <section className="bg-white">
+      <PageHeader
+      title="Visi, Misi dan Nilai-Nilai"
+      subtitle="Landasan utama dalam setiap langkah kami untuk mewujudkan pelayanan terbaik dan memberikan nilai positif bagi semua pihak."/>
 
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto p-6">
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
 
