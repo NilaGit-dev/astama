@@ -1,9 +1,11 @@
+import PageHeader from "@/components/PageHeader";
 
 export default function profile() {
   return (
-    <section className="bg-white py-12">
+    <section className="bg-white">
+      <PageHeader title="Profile Perusahaan" subtitle="Mengenal lebih dekat tentang perusahaan, identitas, dan komitmen kami sebagai mitra kerja yang profesional dan terpercaya." />
 
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto p-6">
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div>
@@ -12,22 +14,22 @@ export default function profile() {
             </h1>
 
             <p className="text-sm leading-relaxed mb-4 text-gray-800">
-              PT. Astama Ardhi Natha Sebegai perusahaan yang bergerak di bidang general outsourcing & service. 
-              PT. Astama Ardhi Natha berkomitmen memberikan pelayanan dan kualitas kerja terbaik kepada mitra 
+              PT. Astama Ardhi Natha Sebegai perusahaan yang bergerak di bidang general outsourcing & service.
+              PT. Astama Ardhi Natha berkomitmen memberikan pelayanan dan kualitas kerja terbaik kepada mitra
               kerja kami dengan berlandaskan professional dan tanggung jawab.
             </p>
 
             <p className="text-sm leading-relaxed mb-4 text-gray-800">
-              PT. Astama Ardhi Natha didirikan pada 11 Desember 2024 oleh orang orang yang telah berpengalaman 
-              dalam dunia kerja. Dalam bekerjasama kami menitikberatkan pada konsep koordinasi dan integritas 
-              multi disiplin, dengan melibatkan para tenaga ahli yang profesional dalam bidangnya. 
+              PT. Astama Ardhi Natha didirikan pada 11 Desember 2024 oleh orang orang yang telah berpengalaman
+              dalam dunia kerja. Dalam bekerjasama kami menitikberatkan pada konsep koordinasi dan integritas
+              multi disiplin, dengan melibatkan para tenaga ahli yang profesional dalam bidangnya.
               Komitmen kami adalah terus meningkatkan kemampuan dan kualitas kerja sebagai perusahaan yang profesional.
             </p>
 
             <p className="text-sm leading-relaxed text-gray-800">
-              PT. Astama Ardhi Natha saat ini memiliki cukup tenaga penunjang di luar tenaga ahli. Kami menyadari 
-              sebagai perusahaan baru, masih perlu belajar banyak. Dengan dukungan tenaga professional muda 
-              dengan pengalaman yang dimiliki, kami berkeyakinan akan dapat memberikan hasil yang maksimal pada 
+              PT. Astama Ardhi Natha saat ini memiliki cukup tenaga penunjang di luar tenaga ahli. Kami menyadari
+              sebagai perusahaan baru, masih perlu belajar banyak. Dengan dukungan tenaga professional muda
+              dengan pengalaman yang dimiliki, kami berkeyakinan akan dapat memberikan hasil yang maksimal pada
               setiap bidang pekerjaan yang kami laksanakan.
             </p>
           </div>
