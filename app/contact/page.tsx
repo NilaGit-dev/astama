@@ -6,10 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { AlarmClock, ArrowRight, Mail, MapPinned, Phone } from "lucide-react";
+import { AlarmClock, Mail, MapPinned, Phone } from "lucide-react";
+import { MessageForm } from "./MessageForm";
 
 export default function Contact() {
   return (
@@ -84,76 +82,7 @@ export default function Contact() {
             </CardHeader>
 
             <CardContent className="px-6">
-              <form className="space-y-3">
-                <div className="flex gap-3">
-                  <div className="flex-1 space-y-1">
-                    <Label htmlFor="name" className="text-xs">
-                      Nama Lengkap
-                    </Label>
-                    <Input
-                      id="name"
-                      placeholder="Masukkan nama anda"
-                      className="h-8 bg-white text-xxs"
-                    />
-                  </div>
-
-                  <div className="flex-1 space-y-1">
-                    <Label htmlFor="company" className="text-xs">
-                      Nama Perusahaan
-                    </Label>
-                    <Input
-                      id="company"
-                      placeholder="Nama perusahaan"
-                      className="h-8 bg-white text-xxs"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <div className="flex-1 space-y-1">
-                    <Label htmlFor="phone" className="text-xs">
-                      No. HP/WA
-                    </Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder="Masukkan nomor"
-                      className="h-8 bg-white text-xxs"
-                    />
-                  </div>
-
-                  <div className="flex-1 space-y-1">
-                    <Label htmlFor="email" className="text-xs">
-                      Email
-                    </Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="Masukkan email"
-                      className="h-8 bg-white text-xxs"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <Label htmlFor="message" className="text-xs">
-                    Pesan
-                  </Label>
-                  <Textarea
-                    id="message"
-                    placeholder="Tulis pesan anda disini..."
-                    className="min-h-18 resize-none bg-white text-xxs"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-full bg-[#CFAA59] px-6 py-2 text-xs font-medium text-white transition hover:bg-[#B99546]"
-                >
-                  Kirim Pesan
-                  <ArrowRight size={14} />
-                </button>
-              </form>
+              <MessageForm />
             </CardContent>
           </Card>
         </div>

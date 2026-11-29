@@ -13,3 +13,13 @@ export const valuesTable = sqliteTable("values", {
   title: text().notNull(),
   description: text().notNull(),
 });
+
+export const messagesTable = sqliteTable("messages", {
+  id: int().primaryKey({ autoIncrement: true }),
+  name: text().notNull(),
+  email: text().notNull(),
+  phone: text().notNull(),
+  company: text().notNull(),
+  role: text(),
+  body: text().notNull(),
+});
