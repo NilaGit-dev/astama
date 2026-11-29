@@ -1,0 +1,15 @@
+import { drizzle } from "drizzle-orm/libsql";
+import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const db = drizzle({
+  connection: {
+    url: process.env.TURSO_DATABASE_URL!,
+    authToken: process.env.TURSO_AUTH_TOKEN!,
+  },
+});
+
+export const valuesTable = sqliteTable("values", {
+  id: int().primaryKey({ autoIncrement: true }),
+  title: text().notNull(),
+  description: text().notNull(),
+});
