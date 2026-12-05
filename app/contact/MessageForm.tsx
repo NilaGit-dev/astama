@@ -58,6 +58,19 @@ export function MessageForm() {
 
       <div className="flex gap-3">
         <div className="flex-1 space-y-1">
+          <Label htmlFor="role" className="text-xs">
+            Jabatan
+          </Label>
+          <Input
+            id="role"
+            name="role"
+            type="tel"
+            placeholder="Masukkan jabatan"
+            className="h-8 bg-white text-xxs"
+          />
+        </div>
+
+        <div className="flex-1 space-y-1">
           <Label htmlFor="phone" className="text-xs">
             No. HP/WA
           </Label>
@@ -70,21 +83,21 @@ export function MessageForm() {
           />
           <p className="text-red-500">{state.errors?.phone}</p>
         </div>
-
-        <div className="flex-1 space-y-1">
-          <Label htmlFor="email" className="text-xs">
-            Email
-          </Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Masukkan email"
-            className="h-8 bg-white text-xxs"
-          />
-          <p className="text-red-500">{state.errors?.email}</p>
-        </div>
       </div>
+
+      <div className="flex-1 space-y-3">
+        <Label htmlFor="email" className="text-xs">
+          Email
+        </Label>
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Masukkan email"
+          className="h-8 bg-white text-xxs"
+        />
+        <p className="text-red-500">{state.errors?.email}</p>
+      </div>  
 
       <div className="space-y-1">
         <Label htmlFor="message" className="text-xs">

@@ -23,3 +23,10 @@ export const messagesTable = sqliteTable("messages", {
   role: text(),
   body: text().notNull(),
 });
+
+export const servicesTable = sqliteTable("services", {
+  id: int().primaryKey({ autoIncrement: true }),
+  title: text().notNull(),
+  description: text().notNull(),
+  image_url: text().notNull(),
+});
