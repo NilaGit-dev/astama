@@ -8,6 +8,31 @@ export const db = drizzle({
   },
 });
 
+export const profileTable = sqliteTable("profile", {
+  id: int().primaryKey({ autoIncrement: true }),
+  vision: text().notNull(),
+  mision: text().notNull(),
+  about: text().notNull(),
+  name: text().notNull(),
+  address: text().notNull(),
+  founded_at: text().notNull(),
+  deed_number: text().notNull(),
+  notary_name: text().notNull(),
+  ahu_number: text().notNull(),
+  npwp: text().notNull(),
+  pkp_number: text().notNull(),
+  director_name: text().notNull(),
+  email: text().notNull(),
+  phone: text().notNull(),
+  operational_day_start: text().notNull(),
+  operational_day_end: text().notNull(),
+  operational_hour_start: text().notNull(),
+  operational_hour_end: text().notNull(),
+  map_url: text().notNull(),
+  organization_chart_image_url: text().notNull(),
+});
+
+
 export const valuesTable = sqliteTable("values", {
   id: int().primaryKey({ autoIncrement: true }),
   title: text().notNull(),

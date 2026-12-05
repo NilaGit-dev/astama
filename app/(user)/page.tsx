@@ -5,12 +5,12 @@ import Link from "next/link";
 export default function Home() {
   return (
     <section
-      className="relative min-h-[550px] flex items-center overflow-hidden">
+      className="relative min-h-[630px] flex items-center overflow-hidden">
       <Image
         src="/images/bg-home.avif"
         alt="Gedung dan lingkungan perusahaan"
         fill
-        sizes="100vw"
+        sizes="90vw"
         className="object-cover object-top"
         preload
       />
@@ -40,7 +40,7 @@ export default function Home() {
               General Outsourcing & Service
             </p>
 
-            <p className="text-sm text-black leading-relaxed mb-6">
+            <p className="text-sb text-black leading-relaxed mb-6">
               Kami berkomitmen memberikan pelayanan dan
               kualitas kerja terbaik kepada <br /> mitra kerja kami
               dengan berlandaskan profesional dan tanggung jawab.

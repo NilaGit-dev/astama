@@ -49,13 +49,13 @@ export default function Header() {
           <Link href="/" className={getLinkClass("/")} > Beranda
           </Link>
 
-          <Link href="/profile" className={getLinkClass("/profil")} > Profil Perusahaan
+          <Link href="/profile" className={getLinkClass("/profile")} > Profil Perusahaan
           </Link>
 
-          <Link href="/vision-mission" className={getLinkClass("/visi-misi")} > Visi Misi & Nilai-nilai
+          <Link href="/vision-mission" className={getLinkClass("/vision-mission")} > Visi Misi & Nilai-nilai
           </Link>
 
-          <Link href="/services" className={getLinkClass("/produk")} > Produk & Jasa
+          <Link href="/services" className={getLinkClass("/services")} > Produk & Jasa
           </Link>
         </nav>
 
@@ -136,19 +136,19 @@ export default function Header() {
                 <Link
                   href="/profile"
                   onClick={() => setOpen(false)}
-                  className={getLinkClass("/profil")} > Profil Perusahaan
+                  className={getLinkClass("/profile")} > Profil Perusahaan
                 </Link>
 
                 <Link
                   href="/vision-mission"
                   onClick={() => setOpen(false)}
-                  className={getLinkClass("/visi-misi")} > Visi Misi & Nilai-nilai
+                  className={getLinkClass("/vision-mission")} > Visi Misi & Nilai-nilai
                 </Link>
 
                 <Link
                   href="/services"
                   onClick={() => setOpen(false)}
-                  className={getLinkClass("/produk")} > Produk & Jasa
+                  className={getLinkClass("/services")} > Produk & Jasa
                 </Link>
               </nav>
 

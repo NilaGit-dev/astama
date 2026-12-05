@@ -8,6 +8,7 @@ export default function Products() {
       <PageHeader
         title="Produk dan Jasa"
         subtitle="Kami menyediakan berbagai layanan profesional dan solusi pengadaan untuk memenuhi kebutuhan operasional bisnis Anda."
+        image="/images/Page Header.avif"
       />
       
       <ServicesSection />
