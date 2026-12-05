@@ -10,7 +10,7 @@ export async function ValuesSection() {
           className="border border-gray-300 rounded-xl p-6 shadow-sm"
         >
           <h3 className="font-bold text-center mb-4">{value.title}</h3>
-          <p className="text-sm text-gray-700 text-center leading-relaxed">
+          <p className="text-base text-gray-700 text-center leading-relaxed">
             {value.description}
           </p>
         </div>

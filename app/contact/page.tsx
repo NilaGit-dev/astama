@@ -15,6 +15,7 @@ export default function Contact() {
       <PageHeader
         title="Kontak Kami"
         subtitle="Hubungi kami untuk mendapatkan informasi lebih lanjut mengenai layanan dan kebutuhan bisnis Anda. Tim kami siap membantu dan memberikan solusi terbaik."
+        image="/images/Page Header.avif"
       />
 
       <div className="flex flex-col lg:flex-row items-stretch gap-6 p-3 mx-4 mb-3">
