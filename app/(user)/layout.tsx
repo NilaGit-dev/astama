@@ -1,8 +1,7 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Poppins, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -23,11 +22,7 @@ export const metadata: Metadata = {
   description: "Website resmi PT. Astama Ardhi Natha",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
@@ -36,9 +31,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans">
         <Header />
 
-        <main className="flex-1">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
 
         <Footer />
       </body>
