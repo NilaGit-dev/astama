@@ -7,6 +7,7 @@ export default function Products() {
       <PageHeader
         title="Produk dan Jasa"
         subtitle="Kami menyediakan berbagai layanan profesional dan solusi pengadaan untuk memenuhi kebutuhan operasional bisnis Anda."
+        image="/images/Page Header.avif"
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-5 m-5 p-10">
         <ProductCard

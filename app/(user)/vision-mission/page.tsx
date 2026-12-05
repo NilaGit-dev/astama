@@ -9,13 +9,14 @@ export default async function VisionMission() {
       <PageHeader
         title="Visi, Misi dan Nilai-Nilai"
         subtitle="Landasan utama dalam setiap langkah kami untuk mewujudkan pelayanan terbaik dan memberikan nilai positif bagi semua pihak."
+        image="/images/Page Header.avif"
       />
 
       <div className="max-w-6xl mx-auto p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div className="border border-gray-300 rounded-xl p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-5">VISI</h2>
-            <p className="text-sm leading-relaxed text-gray-700">
+            <p className="text-base leading-relaxed text-gray-700">
               Menjadi perusahaan dengan pelayanan dan kualitas kerja terbaik
               dengan berlandaskan profesional, tanggung jawab, dan integritas
               multidisiplin.
@@ -24,7 +25,7 @@ export default async function VisionMission() {
 
           <div className="border border-gray-300 rounded-xl p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-5">MISI</h2>
-            <ol className="list-decimal pl-5 text-sm text-gray-700 space-y-3">
+            <ol className="list-decimal pl-5 text-base text-gray-700 space-y-3">
               <li>
                 Menjadi perusahaan General Service terpercaya dengan integritas
                 tinggi dan inovasi serta mengutamakan pelayanan dan kepuasan
