@@ -1,10 +1,21 @@
 import { Button } from "@/components/ui/button";
+import { db, servicesTable } from "@/db";
+import Link from "next/link";
 
-export default function Services() {
+export default async function Services() {
+  const services = await db.select().from(servicesTable);
   return (
     <div>
-      <Button>Tambah Services</Button>
+      <Link href="/admin/services/create">
+        <Button>Tambah Services</Button>
+      </Link>
+
       <h1>Ini halaman services</h1>
+      {services.map((service) => (
+        <div key={service.id}>
+          <h2>{service.title}</h2>
+        </div>
+      ))}
     </div>
   );
 }

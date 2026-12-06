@@ -3,17 +3,11 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../../globals.css";
 
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
@@ -21,8 +15,6 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { ChevronDown, Plus } from "lucide-react";
-import { CollapsibleTrigger } from "@base-ui/react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
