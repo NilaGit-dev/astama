@@ -17,6 +17,7 @@ export async function submitService(
   prevState: State,
   formData: FormData,
 ): Promise<State> {
+  const id = formData.get("id")?.toString() ?? "";
   const title = formData.get("title")?.toString() ?? "";
   const description = formData.get("description")?.toString() ?? "";
   const imageUrl = formData.get("imageUrl")?.toString() ?? "";
@@ -54,7 +55,7 @@ export async function submitService(
       description,
       image_url: imageUrl,
     })
-    .where(eq(servicesTable.id, 1));
+    .where(eq(servicesTable.id, Number(id)));
 
   redirect("/admin/services");
 }
