@@ -42,7 +42,7 @@ export default function Home() {
 
             <p className="text-sb text-black leading-relaxed mb-6">
               Kami berkomitmen memberikan pelayanan dan
-              kualitas kerja terbaik kepada <br /> mitra kerja kami
+              kualitas kerja terbaik kepada mitra kerja kami
               dengan berlandaskan profesional dan tanggung jawab.
             </p>
 
