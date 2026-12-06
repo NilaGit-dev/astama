@@ -2,6 +2,8 @@ import PageHeader from "@/components/PageHeader";
 import { Suspense } from "react";
 import { ValuesSection } from "./ValuesSection";
 import { Spinner } from "@/components/ui/spinner";
+import { VisionSection } from "./VisionSection";
+import { MissionSection } from "./MissionSection";
 
 export default async function VisionMission() {
   return (
@@ -16,30 +18,17 @@ export default async function VisionMission() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <div className="border border-gray-300 rounded-xl p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-5">VISI</h2>
-            <p className="text-base leading-relaxed text-gray-700">
-              Menjadi perusahaan dengan pelayanan dan kualitas kerja terbaik
-              dengan berlandaskan profesional, tanggung jawab, dan integritas
-              multidisiplin.
-            </p>
-          </div>
+            <Suspense fallback={<Spinner />}>
+            <VisionSection />
+            </Suspense>
+            </div>
 
           <div className="border border-gray-300 rounded-xl p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-5">MISI</h2>
-            <ol className="list-decimal pl-5 text-base text-gray-700 space-y-3">
-              <li>
-                Menjadi perusahaan General Service terpercaya dengan integritas
-                tinggi dan inovasi serta mengutamakan pelayanan dan kepuasan
-                pelanggan.
-              </li>
-              <li>Mewujudkan Zero Accident pada setiap aktivitas pekerjaan.</li>
-              <li>
-                Memberikan nilai lebih kepada pelanggan, masyarakat, bangsa dan
-                negara.
-              </li>
-              <li>
-                Meningkatkan kompetensi dan kesejahteraan seluruh karyawan.
-              </li>
-            </ol>
+            <Suspense fallback={<Spinner />}>
+            <MissionSection/>
+            </Suspense>
+            </div>
           </div>
         </div>
 
@@ -49,7 +38,6 @@ export default async function VisionMission() {
             <ValuesSection />
           </Suspense>
         </div>
-      </div>
     </section>
   );
 }
