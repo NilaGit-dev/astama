@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
-import { ProductCard } from "@/components/ProductCard";
 import { ServicesSection } from "./ServicesSection";
+import { Suspense } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Products() {
   return (
@@ -10,8 +11,9 @@ export default function Products() {
         subtitle="Kami menyediakan berbagai layanan profesional dan solusi pengadaan untuk memenuhi kebutuhan operasional bisnis Anda."
         image="/images/Page Header.avif"
       />
-      
-      <ServicesSection />
+      <Suspense fallback= {<Spinner/>}>
+        <ServicesSection />
+      </Suspense>
     </div>
   );
 }
