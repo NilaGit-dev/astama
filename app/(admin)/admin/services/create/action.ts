@@ -1,6 +1,7 @@
 "use server";
 
-import { db, messagesTable, servicesTable } from "@/db";
+import { db, servicesTable } from "@/db";
+import { redirect } from "next/navigation";
 
 type State = {
   success: boolean;
@@ -51,12 +52,5 @@ export async function submitService(
     image_url: imageUrl,
   });
 
-  return {
-    success: true,
-    errors: {
-      title: "",
-      description: "",
-      imageUrl: "",
-    },
-  };
+  redirect("/admin/services");
 }
