@@ -1,6 +1,6 @@
 "use server";
 
-import { db, messagesTable, servicesTable } from "@/db";
+import { db, servicesTable } from "@/db";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 
