@@ -1,6 +1,6 @@
 import { db, valuesTable } from "@/db";
 import { eq } from "drizzle-orm";
-import { ValueCreateForm } from "./ValueCreateForm";
+import { ValueEditForm } from "./ValueEditForm";
 
 export default async function EditValue({
   params,
@@ -15,7 +15,7 @@ export default async function EditValue({
   return (
     <div>
       <h1>Edit Nilai Perusahaan</h1>
-      <ValueCreateForm
+      <ValueEditForm
         defaultValue={{
           id: values[0]?.id,
           title: values[0]?.title || "",

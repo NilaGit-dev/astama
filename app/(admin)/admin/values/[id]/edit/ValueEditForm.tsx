@@ -15,7 +15,7 @@ export const initialState = {
   },
 };
 
-export type ValueCreateFormProps = {
+export type ValueEditFormProps = {
   defaultValue?: {
     id?: number;
     title: string;
@@ -23,7 +23,7 @@ export type ValueCreateFormProps = {
   };
 };
 
-export function ValueCreateForm(props: ValueCreateFormProps) {
+export function ValueEditForm(props: ValueEditFormProps) {
   const [state, formAction, pending] = useActionState(
     submitValue,
     initialState,
