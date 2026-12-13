@@ -15,6 +15,7 @@ export default async function Values() {
       {values.map((value) => (
         <div key={value.id}>
           <h2>{value.title}</h2>
+          <p>{value.description}</p>
           <div className="flex gap-2">
             <a href={`/admin/values/${value.id}/edit`}>Edit</a>
 
