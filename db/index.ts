@@ -30,16 +30,15 @@ export const profileTable = sqliteTable("profile", {
   organization_chart_image_url: text().notNull(),
 });
 
-export const visionTable = sqliteTable ("vision", {
+export const visionTable = sqliteTable("vision", {
   id: int().primaryKey({ autoIncrement: true }),
   content: text().notNull(),
 });
 
-export const missionTable = sqliteTable ("mission", {
+export const missionTable = sqliteTable("mission", {
   id: int().primaryKey({ autoIncrement: true }),
   content: text().notNull(),
 });
-
 
 export const valuesTable = sqliteTable("values", {
   id: int().primaryKey({ autoIncrement: true }),
@@ -62,4 +61,10 @@ export const servicesTable = sqliteTable("services", {
   title: text().notNull(),
   description: text().notNull(),
   image_url: text().notNull(),
+});
+
+export const usersTable = sqliteTable("users", {
+  id: int().primaryKey({ autoIncrement: true }),
+  username: text().notNull(),
+  password: text().notNull(),
 });
