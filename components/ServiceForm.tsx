@@ -1,11 +1,19 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
 import { ArrowRight } from "lucide-react";
+import { Spinner } from "./ui/spinner";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
 import { useActionState } from "react";
-import { submitService } from "./action";
+
+type State = {
+  success: boolean;
+  errors: {
+    title: string;
+    description: string;
+    imageUrl: string;
+  };
+};
 
 export const initialState = {
   success: false,
@@ -16,24 +24,43 @@ export const initialState = {
   },
 };
 
-export function ServiceForm() {
+export type ServiceFormProps = {
+  onSubmit: (prevState: State, formData: FormData) => Promise<State>;
+  defaultValue?: {
+    id?: number;
+    title?: string;
+    description?: string;
+    imageUrl?: string;
+  };
+  successMessage?: string;
+};
+
+export function ServiceForm(props: ServiceFormProps) {
   const [state, formAction, pending] = useActionState(
-    submitService,
+    props.onSubmit,
     initialState,
   );
+
   return (
     <form className="space-y-3" action={formAction}>
-      {state.success && (
-        <p className="text-green-500">Product & Jasa terbuat!</p>
+      {state.success && props.successMessage && (
+        <p className="text-green-500">{props.successMessage}</p>
       )}
       <div className="flex gap-3">
         <div className="flex-1 space-y-1">
+          <input
+            type="hidden"
+            name="id"
+            defaultValue={props.defaultValue?.id}
+          />
+
           <Label htmlFor="title" className="text-xs">
-            Nama Product & Jasa
+            Nama Produk & Jasa
           </Label>
           <Input
             id="title"
             name="title"
+            defaultValue={props.defaultValue?.title}
             placeholder="Masukkan nama product & jasa"
             className="h-8 bg-white text-xxs"
           />
@@ -47,6 +74,7 @@ export function ServiceForm() {
           <Input
             id="description"
             name="description"
+            defaultValue={props.defaultValue?.description}
             placeholder="Masukkan deskripsi"
             className="h-8 bg-white text-xxs"
           />
@@ -63,9 +91,11 @@ export function ServiceForm() {
             id="imageUrl"
             name="imageUrl"
             type="text"
+            defaultValue={props.defaultValue?.imageUrl}
             placeholder="Masukkan Image URL"
             className="h-8 bg-white text-xxs"
           />
+          <p className="text-red-500">{state.errors?.imageUrl}</p>
         </div>
       </div>
 
