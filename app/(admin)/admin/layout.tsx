@@ -15,6 +15,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { logout } from "./action";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,6 +73,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   <SidebarMenuItem>
                     <SidebarMenuButton>
                       <a href="/messages">Pesan</a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+
+                  <SidebarMenuItem>
+                    <SidebarMenuButton>
+                      <form action={logout}>
+                        <button type="submit">Logout</button>
+                      </form>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>

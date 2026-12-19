@@ -2,8 +2,16 @@ import { Button } from "@/components/ui/button";
 import { db, valuesTable } from "@/db";
 import Link from "next/link";
 import { deleteValue } from "./action";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export default async function Values() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+  if (!token) {
+    redirect("/admin/login");
+  }
+
   const values = await db.select().from(valuesTable);
   return (
     <div>
