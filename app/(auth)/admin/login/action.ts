@@ -6,6 +6,7 @@ import { and, eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import * as z from "zod";
 import { cookies } from "next/headers";
+import { SignJWT } from "jose";
 
 type State = {
   success: boolean;
@@ -40,8 +41,12 @@ export async function submitLogin(
       );
 
     if (users.length > 0) {
+      const token = await new SignJWT({ username })
+        .setProtectedHeader({ alg: "HS256" })
+        .sign(new TextEncoder().encode("ini_rahasia"));
+
       const cookieStore = await cookies();
-      cookieStore.set("token", users[0].id.toString(), {
+      cookieStore.set("token", token, {
         httpOnly: true,
       });
 
