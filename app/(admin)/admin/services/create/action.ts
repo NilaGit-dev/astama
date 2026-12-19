@@ -1,7 +1,9 @@
 "use server";
 
+import { Service } from "@/data/service";
 import { db, servicesTable } from "@/db";
 import { redirect } from "next/navigation";
+import * as z from "zod";
 
 type State = {
   success: boolean;
@@ -19,38 +21,30 @@ export async function submitService(
   const title = formData.get("title")?.toString() ?? "";
   const description = formData.get("description")?.toString() ?? "";
   const imageUrl = formData.get("imageUrl")?.toString() ?? "";
-
-  let errorCount = 0;
-  let errors = {
-    title: "",
-    description: "",
-    imageUrl: "",
-  };
-
-  if (title === "") {
-    errors.title = "Judul wajib diisi";
-    errorCount++;
-  }
-
-  if (description === "") {
-    errors.description = "Deskripsi wajib diisi";
-    errorCount++;
-  }
-
-  if (imageUrl === "") {
-    errors.imageUrl = "Gambar wajib diisi";
-    errorCount++;
-  }
-
-  if (errorCount > 0) {
-    return { errors, success: false };
-  }
-
-  await db.insert(servicesTable).values({
+  const values = {
     title,
     description,
-    image_url: imageUrl,
-  });
+    imageUrl,
+  };
 
-  redirect("/admin/services");
+  const result = Service.safeParse(values);
+
+  if (result.success) {
+    await db.insert(servicesTable).values({
+      title,
+      description,
+      image_url: imageUrl,
+    });
+    redirect("/admin/services");
+  } else {
+    const errors = z.treeifyError(result.error);
+    return {
+      success: false,
+      errors: {
+        title: errors.properties?.title?.errors[0] ?? "",
+        description: errors.properties?.description?.errors[0] ?? "",
+        imageUrl: errors.properties?.imageUrl?.errors[0] ?? "",
+      },
+    };
+  }
 }
