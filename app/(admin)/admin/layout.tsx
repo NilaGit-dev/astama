@@ -96,7 +96,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <main className="p-4">{children}</main>
           </SidebarInset>
         </SidebarProvider>
-        <main className="flex-1">{children}</main>
       </body>
     </html>
   );

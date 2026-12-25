@@ -107,7 +107,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="hover:text-[#CFAA59] transition-colors text-sm"
               >
-                Dusun Krajan RT/RW 005/003, Ds. Bhinor, Kec. Paiton, Kab.
+                Perumahaan Binor Mutiara Ressidance Blok D10
+                RT/RW 005/003, Ds. Bhinor, Kec. Paiton, Kab.
                 Probolinggo, Prov. Jawa Timur.
               </a>
             </CardDescription>
