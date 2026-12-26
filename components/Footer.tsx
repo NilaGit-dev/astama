@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="flex flex-col lg:flex-row justify-between bg-[#0A223C] text-white p-8">
-      <div className="flex items-center flex-2 gap-2">
+      <div className="flex items-center flex-2 gap-3 mb-6 lg:mb-0">
         <Image
           src="/images/logo-astama-no-bg.png"
           alt="Logo"

@@ -19,7 +19,7 @@ async function ProfileContent() {
   return <ProfileForm defaultValue={profile} />;
 }
 
-export default function ProfilePage() {
+export default function Profiles() {
   return (
     <div className="space-y-6">
       <div>

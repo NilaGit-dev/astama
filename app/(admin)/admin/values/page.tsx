@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { db, valuesTable } from "@/db";
-import Link from "next/link";
-import { deleteValue } from "./action";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import AdminPageHeader from "@/components/AdminPageHeader";
+import { Gem, Loader2 } from "lucide-react";
+import { Suspense } from "react";
+import ValuesList from "./ValuesList";
 
 export default async function Values() {
   const cookieStore = await cookies();
@@ -12,28 +12,27 @@ export default async function Values() {
     redirect("/admin/login");
   }
 
-  const values = await db.select().from(valuesTable);
   return (
-    <div>
-      <Link href="/admin/values/create">
-        <Button>Tambah Values</Button>
-      </Link>
+    <div className="space-y-4">
+      <AdminPageHeader
+        title="Nilai-Nilai Perusahaan"
+        description="Kelola nilai-nilai perusahaan."
+        icon={Gem}
+        action={{
+          label: "Tambah",
+          href: "/admin/values/create",
+        }}
+      />
 
-      <h1>Ini halaman values</h1>
-      {values.map((value) => (
-        <div key={value.id}>
-          <h2>{value.title}</h2>
-          <p>{value.description}</p>
-          <div className="flex gap-2">
-            <a href={`/admin/values/${value.id}/edit`}>Edit</a>
-
-            <form action={deleteValue}>
-              <input type="hidden" name="id" value={value.id} />
-              <button type="submit">Delete</button>
-            </form>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center py-12">
+            <Loader2 className="w-8 h-8 animate-spin text-[#D2B15B]" />
           </div>
-        </div>
-      ))}
+        }
+      >
+        <ValuesList/>
+      </Suspense>
     </div>
   );
 }

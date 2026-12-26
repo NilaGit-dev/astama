@@ -1,30 +1,39 @@
-import { Button } from "@/components/ui/button";
-import { db, servicesTable } from "@/db";
-import Link from "next/link";
-import { deleteService } from "./action";
+import AdminPageHeader from "@/components/AdminPageHeader";
+import { BriefcaseBusiness, Loader2 } from "lucide-react";
+import { Suspense } from "react";
+import ServicesList from "./ServicesList";
+import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 
 export default async function Services() {
-  const services = await db.select().from(servicesTable);
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+
+  if (!token) {
+    redirect("/admin/login");
+  }
+
   return (
-    <div>
-      <Link href="/admin/services/create">
-        <Button>Tambah Services</Button>
-      </Link>
+    <div className="space-y-4">
+      <AdminPageHeader
+        title="Produk dan Jasa"
+        description="Kelola produk dan jasa yang ditawarkan oleh perusahaan."
+        icon={BriefcaseBusiness}
+        action={{
+          label: "Tambah",
+          href: "/admin/services/create",
+        }}
+      />
 
-      <h1>Ini halaman services</h1>
-      {services.map((service) => (
-        <div key={service.id}>
-          <h2>{service.title}</h2>
-          <div className="flex gap-2">
-            <a href={`/admin/services/${service.id}/edit`}>Edit</a>
-
-            <form action={deleteService}>
-              <input type="hidden" name="id" value={service.id} />
-              <button type="submit">Delete</button>
-            </form>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center py-12">
+            <Loader2 className="w-8 h-8 animate-spin text-[#D2B15B]" />
           </div>
-        </div>
-      ))}
+        }
+      >
+        <ServicesList />
+      </Suspense>
     </div>
   );
 }

@@ -1,11 +1,18 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
 import { ArrowRight } from "lucide-react";
+import { Spinner } from "./ui/spinner";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
 import { useActionState } from "react";
-import { submitValue } from "./action";
+
+type State = {
+  success: boolean;
+  errors: {
+    title: string;
+    description: string;
+  };
+};
 
 export const initialState = {
   success: false,
@@ -15,25 +22,43 @@ export const initialState = {
   },
 };
 
-export function ValueCreateForm() {
+export type ValueFormProps = {
+  onSubmit: (prevState: State, formData: FormData) => Promise<State>;
+  defaultValue?: {
+    id?: number;
+    title?: string;
+    description?: string;
+  };
+  successMessage?: string;
+};
+
+export function ValueForm(props: ValueFormProps) {
   const [state, formAction, pending] = useActionState(
-    submitValue,
+    props.onSubmit,
     initialState,
   );
+
   return (
     <form className="space-y-3" action={formAction}>
-      {state.success && (
-        <p className="text-green-500">Nilai-nilai Perusahaan terbuat!</p>
+      {state.success && props.successMessage && (
+        <p className="text-green-500">{props.successMessage}</p>
       )}
       <div className="flex gap-3">
         <div className="flex-1 space-y-1">
+          <input
+            type="hidden"
+            name="id"
+            defaultValue={props.defaultValue?.id}
+          />
+
           <Label htmlFor="title" className="text-xs">
-            Nilai - Nilai Perusahaan
+            Nilai Perusahaan
           </Label>
           <Input
             id="title"
             name="title"
-            placeholder="Masukkan Nilai-nilai Perusahaan"
+            defaultValue={props.defaultValue?.title}
+            placeholder="Masukkan nama product & jasa"
             className="h-8 bg-white text-xxs"
           />
           <p className="text-red-500">{state.errors?.title}</p>
@@ -46,13 +71,13 @@ export function ValueCreateForm() {
           <Input
             id="description"
             name="description"
+            defaultValue={props.defaultValue?.description}
             placeholder="Masukkan deskripsi"
             className="h-8 bg-white text-xxs"
           />
           <p className="text-red-500">{state.errors?.description}</p>
         </div>
       </div>
-
 
       <button
         type="submit"

@@ -27,6 +27,7 @@ export const profileTable = sqliteTable("profile", {
   operational_hour_start: text().notNull(),
   operational_hour_end: text().notNull(),
   map_url: text().notNull(),
+  map_iframe_url: text().notNull(),
   organization_chart_image_url: text().notNull(),
 });
 

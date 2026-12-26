@@ -1,6 +1,7 @@
 import { db, valuesTable } from "@/db";
 import { eq } from "drizzle-orm";
-import { ValueEditForm } from "./ValueEditForm";
+import { ValueForm } from "@/components/ValueForm";
+import { submitValue } from "./action";
 
 export default async function EditValue({
   params,
@@ -15,12 +16,14 @@ export default async function EditValue({
   return (
     <div>
       <h1>Edit Nilai Perusahaan</h1>
-      <ValueEditForm
+      <ValueForm
+        onSubmit={submitValue}
         defaultValue={{
           id: values[0]?.id,
           title: values[0]?.title || "",
           description: values[0]?.description || "",
         }}
+        successMessage="Nilai Perusahaan Terubah"
       />
     </div>
   );

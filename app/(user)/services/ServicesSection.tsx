@@ -8,6 +8,7 @@ export async function ServicesSection() {
       {services.map((service) => (
         <ProductCard
           key={service.id}
+          id={service.id}
           title={service.title}
           description={service.description}
           imageUrl={service.image_url}
