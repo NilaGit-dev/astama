@@ -9,7 +9,7 @@ export default async function EditService({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const services = await db
+  const [service] = await db
     .select()
     .from(servicesTable)
     .where(eq(servicesTable.id, Number(id)));
@@ -19,10 +19,11 @@ export default async function EditService({
       <ServiceForm
         onSubmit={submitService}
         defaultValue={{
-          id: services[0]?.id,
-          title: services[0]?.title || "",
-          description: services[0]?.description || "",
-          imageUrl: services[0]?.image_url || "",
+          id: service.id,
+          title: service.title || "",
+          description: service.description || "",
+          imageUrl: service.image_url || "",
+          imageId: service.image_id || "",
         }}
         successMessage="Produk & Jasa Terubah"
       />

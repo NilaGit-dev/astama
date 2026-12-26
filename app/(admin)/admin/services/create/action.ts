@@ -21,10 +21,12 @@ export async function submitService(
   const title = formData.get("title")?.toString() ?? "";
   const description = formData.get("description")?.toString() ?? "";
   const imageUrl = formData.get("imageUrl")?.toString() ?? "";
+  const imageId = formData.get("imageId")?.toString() ?? "";
   const values = {
     title,
     description,
     imageUrl,
+    imageId,
   };
 
   const result = Service.safeParse(values);
@@ -34,6 +36,7 @@ export async function submitService(
       title,
       description,
       image_url: imageUrl,
+      image_id: imageId,
     });
     redirect("/admin/services");
   } else {

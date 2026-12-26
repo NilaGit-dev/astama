@@ -4,7 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { Spinner } from "./ui/spinner";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
-import { useActionState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
+import { getImageKitAuth } from "@/lib/imagekit";
+import { upload } from "@imagekit/next";
 
 type State = {
   success: boolean;
@@ -31,18 +33,76 @@ export type ServiceFormProps = {
     title?: string;
     description?: string;
     imageUrl?: string;
+    imageId?: string;
   };
   successMessage?: string;
 };
 
 export function ServiceForm(props: ServiceFormProps) {
-  const [state, formAction, pending] = useActionState(
+  const [state, formAction, isSubmitting] = useActionState(
     props.onSubmit,
     initialState,
   );
 
+  const [previewUrl, setPreviewUrl] = useState(props.defaultValue?.imageUrl);
+  const [isUploading, setIsUploading] = useState(false);
+  const [errorUpload, setErrorUpload] = useState("");
+
+  function handleChangeImage(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (file) {
+      setPreviewUrl(URL.createObjectURL(file));
+    }
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const formData = new FormData(event.currentTarget);
+    event.preventDefault();
+    const file = formData.get("image");
+
+    if (file instanceof File && file.size > 0) {
+      try {
+        setIsUploading(true);
+        setErrorUpload("");
+
+        const auth = await getImageKitAuth();
+        const result = await upload({
+          file,
+          fileName: file.name,
+          token: auth.token,
+          expire: auth.expire,
+          signature: auth.signature,
+          publicKey: auth.publicKey,
+          folder: "/services",
+        });
+
+        if (result.url && result.fileId) {
+          formData.delete("image");
+          formData.set("imageUrl", result.url);
+          formData.set("imageId", result.fileId);
+
+          if (props.defaultValue?.imageId) {
+            formData.set("oldImageId", props.defaultValue?.imageId);
+          }
+        }
+      } catch (err) {
+        setErrorUpload("Gagal upload image, coba lagi");
+        return;
+      } finally {
+        setIsUploading(false);
+      }
+    } else {
+      formData.set("imageUrl", props.defaultValue?.imageUrl ?? "");
+      formData.set("imageId", props.defaultValue?.imageId ?? "");
+    }
+
+    startTransition(() => {
+      formAction(formData);
+    });
+  }
+
   return (
-    <form className="space-y-3" action={formAction}>
+    <form className="space-y-3" onSubmit={handleSubmit}>
       {state.success && props.successMessage && (
         <p className="text-green-500">{props.successMessage}</p>
       )}
@@ -85,27 +145,37 @@ export function ServiceForm(props: ServiceFormProps) {
       <div className="flex gap-3">
         <div className="flex-1 space-y-1">
           <Label htmlFor="role" className="text-xs">
-            URL Gambar
+            Gambar
           </Label>
+
           <Input
-            id="imageUrl"
-            name="imageUrl"
-            type="text"
-            defaultValue={props.defaultValue?.imageUrl}
-            placeholder="Masukkan Image URL"
+            id="image"
+            name="image"
+            type="file"
+            placeholder="Upload image"
             className="h-8 bg-white text-xxs"
+            onChange={handleChangeImage}
           />
-          <p className="text-red-500">{state.errors?.imageUrl}</p>
+
+          {previewUrl && <img src={previewUrl} />}
+
+          <p className="text-red-500">
+            {state.errors?.imageUrl || errorUpload}
+          </p>
         </div>
       </div>
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={isUploading || isSubmitting}
         className="flex items-center gap-2 rounded-full bg-[#CFAA59] px-6 py-2 text-xs font-medium text-white transition hover:bg-[#B99546]"
       >
-        Kirim
-        {pending ? <Spinner /> : <ArrowRight size={14} />}
+        {isUploading
+          ? "Mengunggah gambar..."
+          : isSubmitting
+            ? "Menyimpan data..."
+            : "Kirim"}
+        {isUploading || isSubmitting ? <Spinner /> : <ArrowRight size={14} />}
       </button>
     </form>
   );
