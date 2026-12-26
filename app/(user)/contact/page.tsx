@@ -34,10 +34,13 @@ async function ContactContent() {
       operationalHourStart: profileTable.operational_hour_start,
       operationalHourEnd: profileTable.operational_hour_end,
       mapUrl: profileTable.map_url,
+      mapIframeUrl: profileTable.map_iframe_url,
     })
     .from(profileTable)
     .orderBy(profileTable.id)
     .limit(1);
+
+  console.log("contact", contact.mapUrl);
 
   return (
     <div className="w-full">
@@ -76,7 +79,7 @@ async function ContactContent() {
 
           <Card className="min-w-0 w-full overflow-hidden rounded-2xl shadow-md pt-0">
             <iframe
-              src={contact.mapUrl}
+              src={contact.mapIframeUrl}
               width="100%"
               className="h-55 border-0"
               loading="lazy"
