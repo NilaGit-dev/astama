@@ -61,6 +61,7 @@ export const servicesTable = sqliteTable("services", {
   title: text().notNull(),
   description: text().notNull(),
   image_url: text().notNull(),
+  image_id: text(),
 });
 
 export const usersTable = sqliteTable("users", {
