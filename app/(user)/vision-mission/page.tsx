@@ -15,7 +15,7 @@ export default async function VisionMission() {
       />
 
       <div className="max-w-6xl mx-auto p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="border border-gray-300 rounded-xl p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-5">VISI</h2>
             <Suspense fallback={<Spinner />}>
@@ -32,7 +32,7 @@ export default async function VisionMission() {
           </div>
         </div>
 
-        <div>
+        <div className="max-w-6xl mx-auto px-6 mb-6">
           <h2 className="text-xl font-bold mb-6">NILAI-NILAI PERUSAHAAN</h2>
           <Suspense fallback={<Spinner />}>
             <ValuesSection />

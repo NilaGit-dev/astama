@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, Geist_Mono } from "next/font/google";
 import "../../globals.css";
 
 import {
@@ -16,11 +16,19 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { logout } from "./action";
+import Image from "next/image";
+import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
+
+// const geistSans = Geist({
+//   variable: "--font-geist-sans",
+//   subsets: ["latin"],
+// });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -36,52 +44,63 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <SidebarProvider>
-          <Sidebar>
-            <SidebarContent>
+          <Sidebar className="admin-sidebar">
+            <SidebarContent className="w-64 border-r">
               <SidebarGroup>
-                <SidebarGroupLabel>Admin Astama</SidebarGroupLabel>
-
-                <SidebarMenu>
+                <div className="flex justify-center py-6">
+                  <Image
+                    src="/images/logo-astama-no-bg.png"
+                    alt="Logo PT. Astama Ardhi Natha"
+                    width={110}
+                    height={110}
+                    priority
+                    className="object-contain"
+                  />
+                </div>
+                <SidebarGroupLabel className="justify-center text-white font-bold text-md mb-6">
+                  PT. ASTAMA ARDHI NATHA
+                </SidebarGroupLabel>
+                <SidebarMenu className="space-y-2 text-sm">
                   <SidebarMenuItem>
                     <SidebarMenuButton>
-                      <a href="/admin">Dashboard</a>
+                      <Link href="/admin">Dashboard</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
                     <SidebarMenuButton>
-                      <a href="/admin/services">Product & Jasa</a>
+                      <Link href="/admin/services">Product & Jasa</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
                     <SidebarMenuButton>
-                      <a href="/admin/values">Nilai Perusahaan</a>
+                      <Link href="/admin/values">Nilai Perusahaan</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
                     <SidebarMenuButton>
-                      <a href="/admin/profile">Profil Perusahaan</a>
+                      <Link href="/admin/profiles">Profil Perusahaan</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
                     <SidebarMenuButton>
-                      <a href="/messages">Pesan</a>
+                      <Link href="/messages">Pesan</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
-                    <SidebarMenuButton>
-                      <form action={logout}>
-                        <button type="submit">Logout</button>
-                      </form>
-                    </SidebarMenuButton>
+                    <form action={logout}>
+                      <SidebarMenuButton type="submit">
+                        <span>Logout</span>
+                      </SidebarMenuButton>
+                    </form>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroup>
@@ -93,10 +112,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <SidebarTrigger />
             </header>
 
-            <main className="p-4">{children}</main>
+            <main className="p-6">{children}</main>
           </SidebarInset>
         </SidebarProvider>
-        <main className="flex-1">{children}</main>
       </body>
     </html>
   );
